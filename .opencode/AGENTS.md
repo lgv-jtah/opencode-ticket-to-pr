@@ -34,7 +34,7 @@ does not load in that case - keep all global rules here.
 - Only create, update, link, comment on or transition Jira issues when the user
   asks for it, or as part of the `/ticket` pipeline (bug tickets for side
   findings the user selected, linked to the ticket; moving the ticket to review
-  and commenting the PR link). Every write asks for approval (`jira_write`);
+  and commenting the PR link). Every write asks for approval (`jira-write`);
   never delete.
 - For a batch of tickets from a plan, use the `/jira-tickets` command.
 

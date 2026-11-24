@@ -42,6 +42,19 @@ if command -v opencode >/dev/null; then
     grep -Eq "\"$t\": *true" <<<"$resolved" || missing+=("$t")
   done
   if [[ ${#missing[@]} -eq 0 ]]; then ok "orchestrator loads with all its tools"; else fail "orchestrator is missing tools: ${missing[*]}"; fi
+  # The write tools ask through these permissions; any other resolved action
+  # (e.g. a tool glob that also matches them) silently blocks the writes.
+  if command -v node >/dev/null; then
+    for p in jira-write pr-write; do
+      action="$(node -e '
+        const d = JSON.parse(require("fs").readFileSync(0, "utf8"))
+        const glob = (g) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$")
+        const hit = (d.permission ?? []).filter((r) => glob(r.permission).test(process.argv[1])).pop()
+        console.log(hit ? hit.action : "none")
+      ' "$p" <<<"$resolved" 2>/dev/null || echo error)"
+      if [[ "$action" == "ask" ]]; then ok "orchestrator asks before writes ($p: ask)"; else fail "orchestrator resolves $p to '$action', expected 'ask' - writes will not work"; fi
+    done
+  fi
 fi
 
 echo "Credentials"

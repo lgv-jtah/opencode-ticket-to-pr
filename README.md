@@ -37,7 +37,7 @@ orchestrator (primary)                          subagents
   lib/jira-core.ts         Jira REST client, Markdown <-> Jira document format
   tools/pr.ts              pr_create tool (opencode wrapper)
   lib/pr-core.mts          GitHub + Bitbucket + GitLab REST client (no gh / glab CLI needed)
-  opencode.jsonc           jira_write: ask, pr_write: ask
+  opencode.jsonc           jira-write: ask, pr-write: ask
 tests/pr-core.test.ts      unit tests for the PR client
 scripts/                   logic behind the Makefile targets
 Makefile                   entry point: make install / doctor / init / ticket
