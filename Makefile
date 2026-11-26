@@ -13,7 +13,7 @@ FORCE   ?=
 JIRA_REVIEW_STATUS ?= In Review
 
 .DEFAULT_GOAL := help
-.PHONY: help install uninstall doctor init vendor ticket test
+.PHONY: help install uninstall doctor init vendor ticket tokens test
 
 help: ## Show this help
 	@echo "OpenCode ticket-to-PR pipeline"
@@ -51,6 +51,9 @@ ticket: ## Start the pipeline for TICKET in PROJECT (opens the OpenCode TUI)
 	@test -n "$(PROJECT)" -a -n "$(TICKET)" || { echo "Usage: make ticket PROJECT=<path-to-repo> TICKET=<KEY-123>"; exit 2; }
 	@echo "$(TICKET)" | grep -Eq '^[A-Z][A-Z0-9_]+-[0-9]+$$' || { echo "TICKET must look like CHAT-42, got '$(TICKET)'"; exit 2; }
 	OPENCODE_CONFIG_DIR="$(TEMPLATE_DIR)" opencode "$(PROJECT)" --agent orchestrator --prompt "Run the pipeline for Jira ticket $(TICKET)."
+
+tokens: ## Token usage of finished pipeline runs, per agent (TICKET=... for one ticket, PROJECT=... to filter)
+	@node "$(SCRIPTS)/tokens.mts" $(TICKET) $(if $(PROJECT),--project "$(PROJECT)")
 
 test: ## Run the template's own unit tests
 	node --test "tests/*.test.ts"
