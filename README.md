@@ -164,6 +164,16 @@ The orchestrator's messages inside that window are counted, plus every subagent 
 Token types are shown separately because cache reads make up most of the volume but cost far less than fresh input.
 The database is OpenCode's internal storage, not a public API: if its schema changes, the report fails with an error instead of printing wrong numbers.
 
+Limitations:
+
+- Only runs on this machine are counted, since each machine has its own OpenCode database.
+  To read another database, run `node scripts/tokens.mts [TICKET] --db PATH` directly.
+- A run is only found if it starts with the exact prompt above.
+  A pipeline started with a hand-typed prompt in other words is not counted.
+- There is no cost column.
+  OpenCode estimates cost from public per-token API prices, but GitHub Copilot bills per premium request, so that number would not match what you pay.
+- The reasoning column shows 0 for models that do not report reasoning tokens separately, which is currently the case for the Claude models via GitHub Copilot.
+
 ## Development
 
 ```bash
