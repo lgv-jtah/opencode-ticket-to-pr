@@ -3,7 +3,7 @@
  *
  * Detects GitHub, Bitbucket or GitLab from the git remote and opens a PR
  * (merge request on GitLab) through the host's REST API (no `gh` / `glab` CLI needed). Asks for approval via the
- * "pr_write" permission. See lib/pr-core.mts for the credentials it needs.
+ * "pr-write" permission. See lib/pr-core.mts for the credentials it needs.
  */
 import { execFile } from "node:child_process"
 import { promisify } from "node:util"
@@ -38,7 +38,7 @@ export const create = tool({
     const id = (n: number) => (ref.host === "gitlab" ? `!${n}` : `#${n}`)
 
     await ctx.ask({
-      permission: "pr_write",
+      permission: "pr-write",
       patterns: [`create ${ref.host}:${ref.owner}/${ref.repo} ${head} -> ${args.base}`],
       always: [`create ${ref.host}:${ref.owner}/${ref.repo} *`],
       metadata: { host: ref.host, repo: `${ref.owner}/${ref.repo}`, head, base: args.base, title: args.title },

@@ -9,11 +9,11 @@ permission:
   "jira_*": deny
   jira_get: allow
   jira_search: allow
-  jira_create: allow       # bug tickets for side findings; asks via "jira_write"
-  jira_link: allow         # the tool itself asks via "jira_write"
-  jira_transition: allow   # the tool itself asks via "jira_write"
-  jira_comment: allow      # the tool itself asks via "jira_write"
-  pr_create: allow         # the tool itself asks via "pr_write"
+  jira_create: allow       # bug tickets for side findings; asks via "jira-write"
+  jira_link: allow         # the tool itself asks via "jira-write"
+  jira_transition: allow   # the tool itself asks via "jira-write"
+  jira_comment: allow      # the tool itself asks via "jira-write"
+  pr_create: allow         # the tool itself asks via "pr-write"
   task:
     "*": deny
     planner: allow

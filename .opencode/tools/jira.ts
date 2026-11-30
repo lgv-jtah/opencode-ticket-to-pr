@@ -6,7 +6,7 @@
  *   JIRA_BASE_URL                         (optional, default below)
  *
  * Reading tools run without approval. Every write goes through
- * context.ask() with the permission "jira_write" (set to "ask" in
+ * context.ask() with the permission "jira-write" (set to "ask" in
  * opencode.jsonc), so nothing changes in Jira without the user's OK.
  * There is deliberately no delete tool.
  */

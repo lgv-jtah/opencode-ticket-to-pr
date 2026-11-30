@@ -52,7 +52,7 @@ export function browseUrl(key: string) {
 
 export async function confirm(ctx: ToolContext, op: string, target: string, metadata: Record<string, unknown>) {
   await ctx.ask({
-    permission: "jira_write",
+    permission: "jira-write",
     patterns: [`${op} ${target}`],
     always: [`${op} *`],
     metadata: { operation: op, target, ...metadata },
